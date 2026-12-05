@@ -16,3 +16,4 @@ A deep learning regression pipeline built with Keras and TensorFlow to predict i
 ```bash
 pip install -r requirements.txt
 jupyter notebook insurance_cost_prediction.ipynb
+```
