@@ -1,19 +1,38 @@
-# Medical Insurance Cost Prediction (Neural Networks & Deep Learning)
+# Predicting Medical Insurance Charges with a Neural Network
 
-A deep learning regression pipeline built with Keras and TensorFlow to predict individual medical insurance charges based on demographic and lifestyle factors.
+A Keras neural network that predicts a person's yearly medical insurance charges from their age, sex, BMI, number of children, smoking status and region.
 
-## Project Overview
-- **Dataset:** 1,338 records with 6 features (`age`, `sex`, `bmi`, `children`, `smoker`, `region`) and target variable `charges`.
-- **Preprocessing:** Train/test split (80/20) performed **prior** to scaling to prevent data leakage, followed by one-hot encoding for categorical features and `StandardScaler` normalization for numerical features and target values.
-- **Modeling:** Iterative experimentation across baseline and regularized Multi-Layer Perceptron (MLP) architectures using Adam optimizer, MSE loss, and EarlyStopping.
-- **Evaluation:** Quantitative test metrics (MAE, RMSE, $R^2$), training/validation loss curves, and actual vs. predicted scatter analysis.
+## What I did
+- Explored 1,338 records with no missing values. Charges are right-skewed: median $9,382 vs. mean $13,270.
+- One-hot encoded `sex`, `smoker` and `region` (11 features in total) and scaled the data
+- Split the data into **training (856), validation (214) and test (268)** rows, keeping the test set untouched until the end
+- Built and compared two networks with early stopping:
+  - Model 1: one hidden layer with 3 units (40 parameters)
+  - Model 2: one hidden layer with 16 units (209 parameters)
+- Evaluated the best model with loss curves, a predicted-vs-actual scatter plot and error analysis by price range
 
-## Repository Structure
-- `insurance_cost_prediction.ipynb`: Complete Jupyter Notebook covering EDA, preprocessing, model experiments, evaluation, visualizations, and summary findings.
-- `requirements.txt`: Python dependencies (`tensorflow`, `scikit-learn`, `pandas`, `numpy`, `matplotlib`, `seaborn`).
+## Results
+| Model | Train MAE | Validation MAE (USD) |
+|---|---|---|
+| Model 1 (3 units) | 0.2435 | $3,234 |
+| **Model 2 (16 units)** | **0.2186** | **$3,114** |
 
-## Quick Start
-```bash
-pip install -r requirements.txt
-jupyter notebook insurance_cost_prediction.ipynb
-```
+- **Test MAE: about $2,574**, so predictions are off by about $2,574 on average
+- Test and training loss are almost equal (0.1416 vs. 0.1417), so the model is **not overfitting**
+- **Smoking is the strongest factor:** smokers pay about $32,050 on average vs. $8,434 for non-smokers. Age is second.
+- The model over-predicts cheap bills and under-predicts bills above about $20k. Many of these are smokers with a high BMI.
+
+## Ideas for improvement
+- Add a `smoker × BMI` interaction feature
+- Predict `log(charges)` to handle the long right tail
+- Try deeper networks with dropout, and use cross-validation to compare them
+
+## Tools
+Python, pandas, NumPy, scikit-learn, TensorFlow / Keras, matplotlib, Jupyter Notebook
+
+## Files
+- `notebook.ipynb`: the full workflow
+- `requirements.txt`: Python packages needed to run the notebook
+
+---
+*Completed as part of the TripleTen bootcamp. Dataset: TripleTen insurance dataset.*
